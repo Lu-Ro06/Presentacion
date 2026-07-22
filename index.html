@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Arquitectura</title>
+    <style>
+        :root {
+            --bg-color: #06070b;
+            --card-bg: #0c1118;
+            --panel-bg: #111722;
+            --accent-color: #2563ff;
+            --accent-strong: #1d4ed8;
+            --text-main: #f5f7fb;
+            --text-muted: #9aa3b2;
+            --btn-bg: #121a27;
+            --btn-hover: #16233b;
+            --border-color: #22304a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #070b12;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .card-container {
+            background: #0c131f;
+            width: 100%;
+            max-width: 980px;
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .left-panel {
+            padding: 60px 34px 28px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .avatar-container {
+            width: 84px;
+            height: 84px;
+            border-radius: 18px;
+            background: #09111c;
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0 18px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .avatar-image {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .avatar-icon {
+            width: 42px;
+            height: 42px;
+            stroke: var(--accent-color);
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .avatar-icon-solid {
+            fill: var(--accent-color);
+            stroke: none;
+        }
+
+        .profile-info h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .profile-info h2 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(69, 144, 255, 0.95);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+
+        .profile-info p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 560px;
+        }
+
+        .services-section {
+            margin-top: 8px;
+        }
+
+        .services-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .service-card {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 10px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: var(--text-main);
+        }
+
+        .right-panel {
+            background: #0d1723;
+            padding: 32px 28px;
+            border-left: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .right-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .actions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            background-color: #101828;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .btn-action:hover {
+            background-color: #16213d;
+            border-color: rgba(37,99,255,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: #1d3f8b;
+            color: #ffffff;
+            border: 1px solid rgba(37,99,255,0.4);
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .btn-primary:hover {
+            background: #2a54b8;
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .btn-text {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .btn-arrow {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-action:hover .btn-arrow {
+            fill: var(--accent-color);
+            transform: translateX(3px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 14px 16px;
+            background-color: #090d14;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 780px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="left-panel">
+            <div class="avatar-container">
+                <img class="avatar-image" src="logo.png" alt="Logo" />
+            </div>
+
+            <div class="profile-info">
+                <h1>Arq. Miguel Ángel Rodea Paredes</h1>
+                <h2>Arquitectura & Topografía</h2>
+                <p>Diseño arquitectónico, proyectos ejecutivos, levantamientos topográficos, valuación Inmobiliaria, dirección de obra con enfoque profesional, preciso, y ejecutivo.</p>
+            </div>
+
+            <div class="services-section">
+                <div class="services-title">Servicios Especializados</div>
+                <div class="services-list">
+                    <div class="service-card">Proyectos Arquitectónicos</div>
+                    <div class="service-card">Topografía y Deslindes</div>
+                    <div class="service-card">Dirección de Obra</div>
+                    <div class="service-card">Licencias y Permisos</div>
+                    <div class="service-card">Avaluos</div>
+                    <div class="service-card">Peritajes</div>
+                    <div class="service-card">Renderizados</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="right-label">Contacto Profesional</div>
+            <div class="actions-grid">
+                <button class="btn-action btn-primary" onclick="downloadVCard()">
+                    <svg class="btn-icon" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.78c0-2.33 4.67-3.5 7-3.5s7 1.17 7 3.5v.78z"/>
+                    </svg>
+                    Guardar Contacto
+                </button>
+
+                <a href="https://wa.me/525530556508?text=Hola,%20me%20gustaría%20solicitar%20información%20sobre%20un%20proyecto" target="_blank" class="btn-action">
+                    <svg class="btn-icon" style="fill: #25D366;" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                    </svg>
+                    <span class="btn-text">Enviar WhatsApp</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </a>
+
+                <a href="tel:+525530556508" class="btn-action">
+                    <svg class="btn-icon" style="fill: #4C8BF5;" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span class="btn-text">Llamar Directamente</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </a>
+
+                <a href="https://maps.app.goo.gl/GftKhVvs7Ct8eyCA6" target="_blank" class="btn-action">
+                    <svg class="btn-icon" style="fill: #EA4335;" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span class="btn-text">Ver Ubicación</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </a>
+
+                <a href="mailto:station.ai@outlook.com" class="btn-action">
+                    <svg class="btn-icon" style="fill: #FBBC05;" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span class="btn-text">Enviar Correo</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            © Diseñado por Kova Technology Hub
+        </div>
+    </div>
+
+    <!-- Script para generar y descargar la vCard automáticamente -->
+    <script>
+        function downloadVCard() {
+            // Reemplaza estos datos con tus datos reales
+            const vCardData = 
+`BEGIN:VCARD
+VERSION:3.0
+N:Rodea;Miguel Angel;Arq.;;
+FN:Arq. Miguel Angel Rodea Paredes
+ORG:Estudio de Arquitectura
+TITLE:Arquitecto
+TEL;TYPE=CELL,VOICE:+525530556508
+EMAIL:station.ai@outlook.com
+URL:https://maps.app.goo.gl/GftKhVvs7Ct8eyCA6
+NOTE:Arquitectura & Topografía - Proyectos y Supervisión de Obra
+END:VCARD`;
+
+            const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Contacto_Arquitecto.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
